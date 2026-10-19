@@ -5,6 +5,8 @@ import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persist
 
 export const QUERY_KEYS = {
   user: ["user"],
+  restaurants: ["restaurants"],
+  restaurantDetails: (id: string) => ["restaurants", id],
 } as const;
 
 const queryClient = new QueryClient({

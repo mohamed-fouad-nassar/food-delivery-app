@@ -13,6 +13,7 @@ import NotFound from "@/pages/not-found";
 const Landing = lazy(() => import("@/pages/landing"));
 const Login = lazy(() => import("@/pages/auth/login"));
 const Register = lazy(() => import("@/pages/auth/register"));
+const Restaurants = lazy(() => import("@/pages/restaurants"));
 const ActivateUser = lazy(() => import("@/pages/auth/activate-user"));
 const ResetPassword = lazy(() => import("@/pages/auth/reset-password"));
 const ForgetPassword = lazy(() => import("@/pages/auth/forget-password"));
@@ -75,8 +76,22 @@ export default function AppRouter() {
 
       <Route element={<UserGuard />}>
         <Route path={PATHS.APP.HOME} element={<MainLayout />}>
-          <Route index element={<Landing />} />
-          <Route path={PATHS.APP.RESTAURANTS} element={<>RESTAURANTS PAGE</>} />
+          <Route
+            index
+            element={
+              <Suspense fallback={<>Landing Skeleton</>}>
+                <Landing />
+              </Suspense>
+            }
+          />
+          <Route
+            path={PATHS.APP.RESTAURANTS}
+            element={
+              <Suspense fallback={<>Restaurants Skeleton</>}>
+                <Restaurants />
+              </Suspense>
+            }
+          />
           <Route
             path={PATHS.APP.RESTAURANT_DETAILS(":id")}
             element={<>RESTAURANT DETAILS PAGE WITH ID</>}

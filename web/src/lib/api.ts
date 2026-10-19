@@ -103,7 +103,7 @@ export function handleValidationErrors<T extends FieldValues>(
 }
 
 export function clearAuthSession() {
-  queryClient.removeQueries({ queryKey: QUERY_KEYS.user });
+  queryClient.clear();
   void localStoragePersister.removeClient();
   delete api.defaults.headers.common["Authorization"];
   delete apiRefresh.defaults.headers.common["Authorization"];

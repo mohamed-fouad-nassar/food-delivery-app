@@ -1,4 +1,8 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useIsRestoring,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 
 import { QUERY_KEYS } from "@/lib/react-query";
 import { getCurrentUserApi } from "@/features/auth/api";
@@ -6,6 +10,7 @@ import type { LoginSuccessResponse } from "@/features/auth/types";
 
 export function useCurrentUser() {
   const queryClient = useQueryClient();
+  const isRestoring = useIsRestoring();
   const queryData = queryClient.getQueryData<LoginSuccessResponse>(
     QUERY_KEYS.user,
   );
@@ -23,5 +28,5 @@ export function useCurrentUser() {
     },
   });
 
-  return { data, isLoading };
+  return { data, isLoading, isRestoring };
 }

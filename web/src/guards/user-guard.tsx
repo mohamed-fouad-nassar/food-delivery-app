@@ -6,9 +6,9 @@ import { useCurrentUser } from "@/features/auth/useCurrentUser";
 
 export default function UserGuard() {
   const location = useLocation();
-  const { isLoading, data } = useCurrentUser();
+  const { isLoading, isRestoring, data } = useCurrentUser();
 
-  if (isLoading) return <Spinner />;
+  if (isRestoring || isLoading) return <Spinner />;
   if (!data?.user)
     return (
       <Navigate to={PATHS.AUTH.LOGIN} replace state={{ from: location }} />
