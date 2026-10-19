@@ -274,6 +274,7 @@ export class AuthService {
         status: UserStatus.ACTIVE,
         refreshTokenHash: hashToken(refreshToken),
         refreshTokenExpiresAt: calcExpiryFromMs(refreshExpiryAtInMS),
+        lastLoginAt: new Date(),
       },
       select: publicUserSelect,
     });
