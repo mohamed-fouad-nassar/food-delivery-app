@@ -12,8 +12,8 @@ export type CreateRestaurantDto = {
 };
 
 export type UpdateRestaurantDto = Partial<CreateRestaurantDto> & {
-  status?: RestaurantStatus;
+  status?: RestaurantStatus; // @TODO: fix this removing the pending status
   isOpen?: boolean;
   logoUrl?: string;
-  coverUrl?: string; 
-}
+  coverUrl?: string;
+};

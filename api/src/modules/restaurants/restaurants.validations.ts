@@ -2,10 +2,8 @@ import { body, type ValidationChain } from "express-validator";
 
 import { updateRestaurantStatusValues } from "../../common/types/restaurant-status";
 
-const getRestaurantRules = () => ([
-    body("name")
-    .notEmpty()
-    .withMessage("Name is required"),
+const getRestaurantRules = () => [
+  body("name").notEmpty().withMessage("Name is required"),
   body("description")
     .optional()
     .isString()
@@ -28,12 +26,12 @@ const getRestaurantRules = () => ([
     .withMessage("Lng is required")
     .isDecimal()
     .withMessage("Lng must be decimal value"),
-  ])
+];
 
 export const createRestaurantRules: ValidationChain[] = getRestaurantRules();
 
 export const updateRestaurantRules: ValidationChain[] = [
-  ...getRestaurantRules().map(r => r.optional()),
+  ...getRestaurantRules().map((r) => r.optional()),
   body("status")
     .optional()
     .isIn(updateRestaurantStatusValues)

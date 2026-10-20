@@ -10,6 +10,7 @@ import {
   createRestaurantRules,
   updateRestaurantRules,
 } from "./restaurants.validations";
+import menuRouter from "../restaurant-menu/menu.route";
 import { userRole } from "../../common/types/user-role";
 import { protect } from "../../common/middlewares/protect.middleware";
 import { validate } from "../../common/middlewares/validate.middleware";
@@ -17,24 +18,27 @@ import { authorize } from "../../common/middlewares/authorize.middleware";
 
 const router = Router();
 
+router.use(protect);
+
+// Restaurant
 router
   .route("/")
-  .get(protect, getAllRestaurants)
+  .get(getAllRestaurants)
   .post(
-    protect,
     authorize(userRole.RESTAURANT_OWNER),
     validate(createRestaurantRules),
     createRestaurant,
   );
-
 router
   .route("/:id")
-  .get(protect, getRestaurantById)
+  .get(getRestaurantById)
   .patch(
-    protect,
     authorize(userRole.RESTAURANT_OWNER),
     validate(updateRestaurantRules),
     updateRestaurant,
   );
+
+// Menu
+router.use("/:restaurantId/menu-categories", menuRouter);
 
 export default router;
