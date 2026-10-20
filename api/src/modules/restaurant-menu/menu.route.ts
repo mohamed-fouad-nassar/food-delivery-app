@@ -1,11 +1,14 @@
 import { Router } from "express";
 
 import {
-  createMenuCategoryRules,
+  createMenuItemRules,
+  updateMenuItemRules,
   updateMenuCategoryRules,
+  createMenuCategoryRules,
 } from "./menu.validations";
 import {
   createMenuItem,
+  updateMenuItem,
   getMenuItemsByCategoryId,
 } from "./menu-items.controller";
 import {
@@ -23,6 +26,8 @@ const router = Router({ mergeParams: true });
 
 router.use(protect);
 
+// ------------------------ Menu Categories ------------------------
+
 router
   .route("/")
   .get(getAllMenuCategories)
@@ -31,6 +36,7 @@ router
     validate(createMenuCategoryRules),
     createMenuCategory,
   );
+
 router
   .route("/:categoryId")
   .get(getMenuCategoryById)
@@ -40,9 +46,23 @@ router
     updateMenuCategory,
   );
 
+// ------------------------ Menu Items ------------------------
+
 router
   .route("/:categoryId/items")
   .get(getMenuItemsByCategoryId)
-  .post(authorize(userRole.RESTAURANT_OWNER), validate([]), createMenuItem);
+  .post(
+    authorize(userRole.RESTAURANT_OWNER),
+    validate(createMenuItemRules),
+    createMenuItem,
+  );
+
+router
+  .route("/:categoryId/items/:itemId")
+  .patch(
+    authorize(userRole.RESTAURANT_OWNER),
+    validate(updateMenuItemRules),
+    updateMenuItem,
+  );
 
 export default router;

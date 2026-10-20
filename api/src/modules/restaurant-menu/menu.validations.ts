@@ -9,6 +9,8 @@ import { updateMenuCategoryStatusValues } from "../../common/types/menu-status";
 //   .isUUID()
 //   .withMessage("Restaurant id must be uuid format"),
 
+// ------------------------ Menu Categories ------------------------
+
 const getMenuCategoryRules = () => [
   body("name").trim().notEmpty().withMessage("Name is required"),
   body("displayOrder")
@@ -27,3 +29,36 @@ export const updateMenuCategoryRules: ValidationChain[] = [
     .isIn(updateMenuCategoryStatusValues)
     .withMessage("Invalid Status value"),
 ];
+
+// ------------------------ Menu Items ------------------------
+
+const getMenuItemsRules = () => [
+  body("name").trim().notEmpty().withMessage("Name is required"),
+  body("description").trim().notEmpty().withMessage("Description is required"),
+  body("imgUrl")
+    .isString()
+    .withMessage("Image url must be a string")
+    .optional(),
+  body("isActive")
+    .notEmpty()
+    .withMessage("Status is required")
+    .isBoolean()
+    .withMessage("isActive must be boolean value true/false"),
+  body("name").trim().notEmpty().withMessage("Name is required"),
+  body("prepTimeMinutes")
+    .notEmpty()
+    .withMessage("Preparation time in minutes is required")
+    .isInt()
+    .withMessage("Preparation time in minutes must be integer"),
+  body("unitPrice")
+    .notEmpty()
+    .withMessage("Price is required")
+    .isDecimal()
+    .withMessage("Price must be decimal"),
+];
+
+export const createMenuItemRules: ValidationChain[] = getMenuItemsRules();
+
+export const updateMenuItemRules: ValidationChain[] = getMenuItemsRules().map(
+  (r) => r.optional(),
+);
