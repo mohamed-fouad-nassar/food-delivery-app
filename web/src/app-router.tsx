@@ -17,6 +17,7 @@ const Restaurants = lazy(() => import("@/pages/restaurants"));
 const ActivateUser = lazy(() => import("@/pages/auth/activate-user"));
 const ResetPassword = lazy(() => import("@/pages/auth/reset-password"));
 const ForgetPassword = lazy(() => import("@/pages/auth/forget-password"));
+const RestaurantDetails = lazy(() => import("@/pages/restaurant-details"));
 
 import LoginSkeleton from "@/skeletons/pages/login.skeleton";
 import RegisterSkeleton from "@/skeletons/pages/register.skeleton";
@@ -94,7 +95,11 @@ export default function AppRouter() {
           />
           <Route
             path={PATHS.APP.RESTAURANT_DETAILS(":id")}
-            element={<>RESTAURANT DETAILS PAGE WITH ID</>}
+            element={
+              <Suspense fallback={<>Restaurant Details Skeleton</>}>
+                <RestaurantDetails />
+              </Suspense>
+            }
           />
           <Route path={PATHS.APP.CONTACT} element={<>CONTACT PAGE</>} />
           <Route path={PATHS.APP.CUISINES} element={<>CUISINES PAGE</>} />

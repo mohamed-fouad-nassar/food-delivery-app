@@ -21,9 +21,15 @@ export type Restaurant = {
   isOpen: boolean;
   status: RestaurantStatus;
   type: string;
+  rating: number | null;
+  reviewCount: number;
 };
 
 // All Restaurants
-export type RestaurantSuccessResponse = ApiResponse<{
+export type RestaurantsSuccessResponse = ApiResponse<{
   restaurants: Restaurant[];
+}>;
+
+export type RestaurantSuccessResponse = ApiResponse<{
+  restaurant: Restaurant;
 }>;
