@@ -1,16 +1,35 @@
 import { ArrowLeft } from "lucide-react";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 
 import { Button } from "@/components/ui/button";
 
-export default function BackBtn({ title = "Go Back" }: { title?: string }) {
+interface BackBtnProps {
+  title?: string;
+  fallbackRoute?: string;
+}
+
+export default function BackBtn({
+  title = "Go Back",
+  fallbackRoute,
+}: BackBtnProps) {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleBack = () => {
+    const hasSearchParams = location.search && location.search.trim() !== "";
+
+    if (hasSearchParams && fallbackRoute) {
+      navigate(fallbackRoute);
+    } else {
+      navigate(-1);
+    }
+  };
 
   return (
     <Button
       size="sm"
       variant="outline"
-      onClick={() => navigate(-1)}
+      onClick={handleBack}
       className="mb-3 cursor-pointer"
     >
       <ArrowLeft />

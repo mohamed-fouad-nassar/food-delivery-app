@@ -21,6 +21,7 @@ export class MenuCategories {
 
     const categories = await prisma.menuCategory.findMany({
       where: { restaurantId, ...this.getQueryOptions(user, restaurant) },
+      orderBy: { displayOrder: "asc" },
     });
     if (!categories)
       throw new HttpError(

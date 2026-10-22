@@ -1,5 +1,6 @@
-import { QUERY_KEYS } from "@/lib/react-query";
 import { useQuery } from "@tanstack/react-query";
+
+import { QUERY_KEYS } from "@/lib/react-query";
 import { getRestaurantDetails } from "@/features/restaurants/api";
 
 export function useRestaurantDetails(id: string) {

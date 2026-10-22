@@ -1,7 +1,21 @@
 import type { ReactNode } from "react";
+import { AlertTriangle, FileXCorner } from "lucide-react";
 
-import { Spinner } from "@/components/ui/spinner";
+import {
+  Alert,
+  AlertTitle,
+  AlertAction,
+  AlertDescription,
+} from "@/components/ui/alert";
+import {
+  Empty,
+  EmptyMedia,
+  EmptyTitle,
+  EmptyHeader,
+  EmptyDescription,
+} from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 type QueryStateProps = {
   isLoading: boolean;
@@ -24,26 +38,38 @@ export function QueryState({
   emptyMessage,
   children,
 }: QueryStateProps) {
-  if (isLoading && !hasData) {
-    return loadingState ?? <Spinner />;
-  }
+  if (isLoading && !hasData) return loadingState ?? <Spinner />;
 
-  if (error && !hasData) {
+  if (error && !hasData)
     return (
-      <div role="alert">
-        <p>{error instanceof Error ? error.message : "Unable to load data."}</p>
+      <Alert variant="destructive">
+        <AlertTriangle />
+        <AlertTitle>Error</AlertTitle>
+        <AlertDescription>
+          {error instanceof Error ? error.message : "Unable to load data."}
+        </AlertDescription>
         {onRetry && (
-          <Button size="sm" type="button" onClick={onRetry}>
-            Retry
-          </Button>
+          <AlertAction>
+            <Button size="sm" type="button" onClick={onRetry}>
+              Retry
+            </Button>
+          </AlertAction>
         )}
-      </div>
+      </Alert>
     );
-  }
 
-  if (isEmpty) {
-    return <p>{emptyMessage ?? "No items found."}</p>;
-  }
+  if (isEmpty)
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <FileXCorner />
+          </EmptyMedia>
+          <EmptyTitle>No Items Found</EmptyTitle>
+          <EmptyDescription>{emptyMessage}</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    );
 
   return <>{children}</>;
 }

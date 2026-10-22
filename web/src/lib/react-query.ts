@@ -7,6 +7,17 @@ export const QUERY_KEYS = {
   user: ["user"],
   restaurants: ["restaurants"],
   restaurantDetails: (id: string) => ["restaurants", id],
+  restaurantMenuCategories: (id: string) => [
+    "restaurants",
+    id,
+    "menu-categories",
+  ],
+  restaurantMenuCategoryItems: (restaurantId: string, categoryId: string) => [
+    "restaurants",
+    restaurantId,
+    "menu-categories",
+    categoryId,
+  ],
 } as const;
 
 const queryClient = new QueryClient({

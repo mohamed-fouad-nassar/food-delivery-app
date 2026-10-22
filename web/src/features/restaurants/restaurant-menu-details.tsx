@@ -1,20 +1,35 @@
+import { QueryState } from "@/components/query-state";
 import PageContainer from "@/components/page-container";
 import { RestaurantMenuCard } from "@/features/restaurants/restaurant-menu-card";
+import { useMenuCategoryItems } from "@/features/restaurants/useMenuCategoryItems";
 
 export function RestaurantMenuDetails({
+  categoryId,
   restaurantId,
 }: {
+  categoryId: string;
   restaurantId: string;
 }) {
-  console.log(restaurantId);
+  const { isLoading, data, error } = useMenuCategoryItems(
+    restaurantId,
+    categoryId,
+  );
 
   return (
     <PageContainer>
-      <section className="space-y-4">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <RestaurantMenuCard key={i} item="Menu Card item" />
-        ))}
-      </section>
+      <QueryState
+        error={error}
+        isLoading={isLoading}
+        hasData={data !== undefined}
+        isEmpty={data?.length === 0}
+        emptyMessage="There is no items in this category yet"
+      >
+        <section className="space-y-4">
+          {data?.map((item) => (
+            <RestaurantMenuCard key={item.id} item={item} />
+          ))}
+        </section>
+      </QueryState>
     </PageContainer>
   );
 }

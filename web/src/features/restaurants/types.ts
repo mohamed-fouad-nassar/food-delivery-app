@@ -1,5 +1,7 @@
 import type { ApiResponse } from "@/lib/api";
 
+// ---------------- Restaurant ----------------
+
 export type RestaurantStatus =
   | "PENDING"
   | "APPROVED"
@@ -25,11 +27,41 @@ export type Restaurant = {
   reviewCount: number;
 };
 
-// All Restaurants
 export type RestaurantsSuccessResponse = ApiResponse<{
   restaurants: Restaurant[];
 }>;
 
 export type RestaurantSuccessResponse = ApiResponse<{
   restaurant: Restaurant;
+}>;
+
+// ---------------- Menu Category ----------------
+
+export type MenuCategoryStatus = "PENDING" | "ACTIVE" | "SUSPENDED";
+
+export type MenuCategory = {
+  id: string;
+  name: string;
+  displayOrder: number;
+  status: MenuCategoryStatus;
+};
+
+export type MenuCategoriesSuccessResponse = ApiResponse<{
+  menuCategories: MenuCategory[];
+}>;
+
+// ---------------- Menu Item ----------------
+
+export type MenuItem = {
+  id: string;
+  name: string;
+  description: string;
+  unitPrice: number;
+  imgUrl: string | null;
+  isActive: boolean;
+  prepTimeMinutes: number;
+};
+
+export type MenuItemsSuccessResponse = ApiResponse<{
+  menuItems: MenuItem[];
 }>;
