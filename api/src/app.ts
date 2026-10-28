@@ -11,6 +11,10 @@ import { errorHandler } from "./common/middlewares/error-handler.middleware";
 
 import authRoute from "./modules/auth/auth.route";
 import restaurantsRoute from "./modules/restaurants/restaurants.route";
+import {
+  menuCategoryRouter,
+  menuItemsRouter,
+} from "./modules/restaurant-menu/menu.route";
 
 const app = express();
 app.use(express.json());
@@ -36,6 +40,8 @@ app.get("/api/health", (_, res) => {
 
 app.use("/api/auth", authRoute);
 app.use("/api/restaurants", restaurantsRoute);
+app.use("/api/menu-categories", menuCategoryRouter);
+app.use("/api/menu-items", menuItemsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

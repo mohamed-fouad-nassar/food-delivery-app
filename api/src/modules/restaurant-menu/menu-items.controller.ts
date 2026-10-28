@@ -21,6 +21,21 @@ export const getMenuItemsByCategoryId = catchAuthAsync(
   },
 );
 
+export const getMenuItemById = catchAuthAsync(
+  async (req: AuthRequest, res: Response, _: NextFunction) => {
+    const menuItem = await MenuItemsService.getById(
+      req.params.itemId as string,
+      req.user,
+    );
+
+    res.json({
+      status: httpStatus.SUCCESS,
+      message: "Menu Item Fetched Successfully",
+      data: { menuItem },
+    });
+  },
+);
+
 export const createMenuItem = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
     const data: CreateMenuItemDto = req.body;

@@ -33,22 +33,11 @@ export class MenuCategories {
     return categories;
   }
 
-  static async getById(
-    restaurantId: string,
-    user: JwtPayload,
-    categoryId: string,
-  ) {
-    const restaurant = await prisma.restaurant.findUnique({
-      where: { id: restaurantId },
-    });
-    if (!restaurant)
-      throw new HttpError(404, httpStatus.FAIL, "No Restaurant Found");
-
+  static async getById(user: JwtPayload, categoryId: string) {
     const category = await prisma.menuCategory.findUnique({
       where: {
         id: categoryId,
-        restaurantId,
-        ...this.getQueryOptions(user, restaurant),
+        ...this.getQueryOptions(user),
       },
     });
     if (!category)
@@ -79,6 +68,17 @@ export class MenuCategories {
         httpStatus.FAIL,
         "You don't have access to perform this action",
       );
+
+    const isCategoryExists = await prisma.menuCategory.findUnique({
+      where: {
+        name_restaurantId: {
+          name,
+          restaurantId,
+        },
+      },
+    });
+    if (isCategoryExists)
+      throw new HttpError(400, httpStatus.FAIL, "Category already exists");
 
     const newCategory = await prisma.menuCategory.create({
       data: {
@@ -121,9 +121,10 @@ export class MenuCategories {
   // @TODO: add also owner of this restaurant to view his pending and blocked restaurant
   static getQueryOptions(
     user: JwtPayload,
-    restaurant: Restaurant,
+    restaurant?: Restaurant,
   ): Pick<MenuCategoryWhereInput, "status"> {
-    return user.role === userRole.ADMIN || user.id === restaurant.userId
+    return user.role === userRole.ADMIN ||
+      (restaurant && user.id === restaurant.userId)
       ? {}
       : {
           status: menuCategoryStatus.ACTIVE,

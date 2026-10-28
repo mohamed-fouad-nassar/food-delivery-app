@@ -30,6 +30,21 @@ export class MenuItemsService {
     return items;
   }
 
+  static async getById(id: string, user: JwtPayload) {
+    const item = await prisma.menuItem.findUnique({
+      where: { id },
+      include: {
+        menuCategory: { select: { restaurant: { select: { userId: true } } } },
+      },
+    });
+    if (!item) throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
+
+    if (!item.isActive && item.menuCategory.restaurant.userId !== user.id)
+      throw new HttpError(404, httpStatus.FAIL, "No Item Found");
+
+    return item;
+  }
+
   static async create(
     menuCategoryId: string,
     user: JwtPayload,
@@ -91,6 +106,40 @@ export class MenuItemsService {
     });
     if (!item)
       throw new HttpError(404, httpStatus.FAIL, "No Item Found with this id");
+
+    if (data.menuCategoryId && data?.menuCategoryId !== item.menuCategoryId) {
+      const categoryExists = await prisma.menuCategory.findFirst({
+        where: {
+          AND: {
+            id: data.menuCategoryId,
+            restaurantId: item.menuCategory.restaurantId,
+          },
+        },
+      });
+      if (!categoryExists)
+        throw new HttpError(
+          404,
+          httpStatus.FAIL,
+          "No category found with this id",
+        );
+
+      if (data?.name) {
+        const itemExists = await prisma.menuItem.findUnique({
+          where: {
+            name_menuCategoryId: {
+              name: data.name,
+              menuCategoryId: data.menuCategoryId,
+            },
+          },
+        });
+        if (itemExists)
+          throw new HttpError(
+            404,
+            httpStatus.FAIL,
+            "Item already exists in this category",
+          );
+      }
+    }
 
     if (item.menuCategory.restaurant.userId !== userId)
       throw new HttpError(

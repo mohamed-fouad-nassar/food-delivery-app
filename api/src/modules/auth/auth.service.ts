@@ -95,17 +95,25 @@ export class AuthService {
     const { token, refreshToken, refreshExpiryAtInMS } =
       this.generateUserTokens(user.id, user.role);
 
-    await prisma.user.update({
+    const userData = await prisma.user.update({
       where: { id: user.id },
       data: {
         lastLoginAt: new Date(),
         refreshTokenHash: hashToken(refreshToken),
         refreshTokenExpiresAt: calcExpiryFromMs(refreshExpiryAtInMS),
       },
-      select: publicUserSelect,
+      select: {
+        ...publicUserSelect,
+        restaurant: {
+          select: { id: true, status: true },
+        },
+        deliveryProfile: {
+          select: { id: true, status: true },
+        },
+      },
     });
 
-    return { user, token, refreshToken };
+    return { user: userData, token, refreshToken };
   }
 
   static async logout(refreshToken: string) {
@@ -289,7 +297,15 @@ export class AuthService {
     const { id } = verifyToken(accessToken);
     const user = await prisma.user.findUnique({
       where: { id },
-      select: publicUserSelect,
+      select: {
+        ...publicUserSelect,
+        restaurant: {
+          select: { id: true, status: true },
+        },
+        deliveryProfile: {
+          select: { id: true, status: true },
+        },
+      },
     });
     if (!user)
       throw new HttpError(401, httpStatus.FAIL, "Invalid token provided");

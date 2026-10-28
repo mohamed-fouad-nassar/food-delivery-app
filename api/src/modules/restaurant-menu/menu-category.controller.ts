@@ -27,7 +27,6 @@ export const getAllMenuCategories = catchAuthAsync(
 export const getMenuCategoryById = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
     const menuCategory = await MenuCategories.getById(
-      req.params.restaurantId as string,
       req.user,
       req.params.categoryId as string,
     );
@@ -56,6 +55,7 @@ export const createMenuCategory = catchAuthAsync(
     });
   },
 );
+
 export const updateMenuCategory = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
     const data: UpdateMenuCategoryDto = req.body;

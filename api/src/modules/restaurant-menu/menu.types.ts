@@ -26,5 +26,6 @@ export type CreateMenuItemDto = {
 };
 
 export type UpdateMenuItemDto = Partial<CreateMenuItemDto> & {
+  menuCategoryId?: string;
   status?: MenuItemStatus; // @TODO: fix this removing the pending status
 };
