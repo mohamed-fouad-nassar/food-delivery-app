@@ -6,18 +6,27 @@ import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persist
 export const QUERY_KEYS = {
   user: ["user"],
   restaurants: ["restaurants"],
-  restaurantDetails: (id: string) => ["restaurants", id],
-  restaurantMenuCategories: (id: string) => [
-    "restaurants",
-    id,
-    "menu-categories",
-  ],
-  restaurantMenuCategoryItems: (restaurantId: string, categoryId: string) => [
+  restaurantDetails: (restaurantId: string) => ["restaurants", restaurantId],
+  restaurantMenuCategories: (restaurantId: string | undefined) => [
     "restaurants",
     restaurantId,
     "menu-categories",
-    categoryId,
   ],
+  restaurantMenuCategoryItems: (categoryId: string) => [
+    "menu-categories",
+    categoryId,
+    "items",
+  ],
+  dashboard: {
+    menuCategoryDetails: (categoryId: string | undefined) => [
+      "menu-categories",
+      categoryId,
+    ],
+    menuItemDetails: (itemId: string | undefined) => [
+      "menu-items",
+      itemId,
+    ],
+  },
 } as const;
 
 const queryClient = new QueryClient({

@@ -5,15 +5,10 @@ import { useMenuCategoryItems } from "@/features/restaurants/useMenuCategoryItem
 
 export function RestaurantMenuDetails({
   categoryId,
-  restaurantId,
 }: {
   categoryId: string;
-  restaurantId: string;
 }) {
-  const { isLoading, data, error } = useMenuCategoryItems(
-    restaurantId,
-    categoryId,
-  );
+  const { isLoading, data, error } = useMenuCategoryItems(categoryId);
 
   return (
     <PageContainer>

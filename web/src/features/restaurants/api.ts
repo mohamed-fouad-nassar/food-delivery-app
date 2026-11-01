@@ -29,12 +29,9 @@ export async function getMenuCategories(id: string) {
 
 // ---------------- Menu Item ----------------
 
-export async function getMenuCategoryItems(
-  restaurantId: string,
-  categoryId: string,
-) {
+export async function getMenuCategoryItems(categoryId: string) {
   const res = await api.get<MenuItemsSuccessResponse>(
-    `/restaurants/${restaurantId}/menu-categories/${categoryId}/items`,
+    `/menu-categories/${categoryId}/items`,
   );
   return res.data.data.menuItems;
 }

@@ -10,6 +10,12 @@ import type {
 } from "@/features/auth/validations";
 import type { ApiResponse } from "@/lib/api";
 
+export const USER_ROLES = {
+  CUSTOMER: "CUSTOMER",
+  RESTAURANT_OWNER: "RESTAURANT_OWNER",
+  DELIVERY: "DELIVERY",
+} as const;
+
 type AuthUser = {
   id: string;
   email: string;
@@ -60,5 +66,8 @@ export type ResetPasswordSuccessResponse = ApiResponse<null>;
 export type LogoutSuccessResponse = ApiResponse<null>;
 
 // Current User
-export type CurrentUser = { user: AuthUser };
-export type CurrentUserResponse = ApiResponse<CurrentUser>;
+type CurrentUserDetails = Omit<AuthUser, "password"> & {
+  restaurant: { id: string; status: string } | null;
+  deliveryProfile: { id: string; status: string } | null;
+};
+export type CurrentUserResponse = ApiResponse<{ user: CurrentUserDetails }>;

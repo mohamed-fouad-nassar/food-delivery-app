@@ -37,7 +37,13 @@ export type RestaurantSuccessResponse = ApiResponse<{
 
 // ---------------- Menu Category ----------------
 
-export type MenuCategoryStatus = "PENDING" | "ACTIVE" | "SUSPENDED";
+export const MENU_CATEGORY_STATUSES = [
+  "PENDING",
+  "ACTIVE",
+  "SUSPENDED",
+] as const;
+
+export type MenuCategoryStatus = (typeof MENU_CATEGORY_STATUSES)[number];
 
 export type MenuCategory = {
   id: string;
@@ -60,6 +66,7 @@ export type MenuItem = {
   imgUrl: string | null;
   isActive: boolean;
   prepTimeMinutes: number;
+  menuCategoryId: string;
 };
 
 export type MenuItemsSuccessResponse = ApiResponse<{

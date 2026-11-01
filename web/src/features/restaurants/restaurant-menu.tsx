@@ -40,7 +40,6 @@ export default function RestaurantMenu({
         />
         <RestaurantMenuDetails
           categoryId={category ?? (data?.at(0)?.id as string)}
-          restaurantId={restaurantId}
         />
       </QueryState>
     </>

@@ -9,6 +9,7 @@ import {
 import AppRouter from "./app-router";
 import { Toaster } from "@/components/ui/toast";
 import { ThemeProvider } from "@/components/theme-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default function App() {
   return (
@@ -18,9 +19,11 @@ export default function App() {
     >
       <ThemeProvider defaultTheme="dark" storageKey="food-delivery-theme">
         <BrowserRouter>
-          <AppRouter />
-          <Toaster />
+          <TooltipProvider>
+            <AppRouter />
+          </TooltipProvider>
         </BrowserRouter>
+        <Toaster />
       </ThemeProvider>
       <ReactQueryDevtools initialIsOpen={false} />
     </PersistQueryClientProvider>

@@ -1,10 +1,10 @@
 import PageContainer from "@/components/page-container";
-import RestaurantsList from "@/features/restaurants/restaurantsList";
+import RestaurantsList from "@/features/restaurants/restaurants-list";
 
 export default function Restaurants() {
   return (
     <PageContainer>
-      <section className="">
+      <section>
         <h1 className="text-2xl font-semibold pb-4">Restaurants</h1>
       </section>
 

@@ -25,5 +25,22 @@ export const PATHS = {
 
   RESTAURANT: {
     HOME: "/restaurant",
+    DETAILS: "/restaurant/details",
+    MENU_CATEGORIES: {
+      INDEX: "/restaurant/menu-categories",
+      DETAILS: (id: string) => `/restaurant/menu-categories/${id}`,
+      UPDATE: (id: string) => `/restaurant/menu-categories/${id}/edit`,
+      CREATE: "/restaurant/menu-categories/create",
+    },
+    MENU_ITEMS: {
+      INDEX: "/restaurant/menu-item",
+      CREATE: "/restaurant/menu-item/create",
+      // DETAILS: (id: string) => `/restaurant/menu-item/${id}`,
+      UPDATE: (id: string) => `/restaurant/menu-item/${id}/edit`,
+    },
+    ORDERS: {
+      INDEX: "/restaurant/orders",
+      DETAILS: (id: string) => `/restaurant/orders/${id}`,
+    },
   },
 };
