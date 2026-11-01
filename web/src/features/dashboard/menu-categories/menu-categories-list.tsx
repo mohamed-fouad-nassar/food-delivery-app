@@ -17,7 +17,7 @@ import { DataTable } from "@/components/data-table";
 import { QueryState } from "@/components/query-state";
 import { useCurrentUser } from "@/features/auth/useCurrentUser";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { useMenuCategories } from "@/features/restaurants/useMenuCategories";
+import { useDashboardMenuCategories } from "@/features/dashboard/menu-categories/useDashboardMenuCategories";
 import MenuCategoryRow from "@/features/dashboard/menu-categories/menu-category-row";
 import MenuCategoryCard from "@/features/dashboard/menu-categories/menu-category-card";
 
@@ -62,7 +62,7 @@ export default function MenuCategoriesList({
     data: userData,
     isRestoring,
   } = useCurrentUser();
-  const { isLoading, error, data } = useMenuCategories(
+  const { isLoading, error, data } = useDashboardMenuCategories(
     userData?.user.restaurant?.id,
   );
   const filteredCategories = useMemo(() => {

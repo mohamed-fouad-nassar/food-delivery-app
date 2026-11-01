@@ -3,14 +3,17 @@ import type { NextFunction, Response } from "express";
 import { MenuItemsService } from "./menu-items.service";
 import { httpStatus } from "../../common/types/http-status";
 import { catchAuthAsync } from "../../common/utils/catch-async";
-import type { CreateMenuItemDto, UpdateMenuItemDto } from "./menu.types";
+import type {
+  CreateMenuItemDto,
+  UpdateMenuItemDto,
+} from "./menu-items.types";
 import type { AuthRequest } from "../../common/middlewares/protect.middleware";
 
-export const getMenuItemsByCategoryId = catchAuthAsync(
+export const getDashboardMenuItemsByCategoryId = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const menuItems = await MenuItemsService.getAllByCategoryId(
+    const menuItems = await MenuItemsService.getDashboardAllByCategoryId(
       req.params.categoryId as string,
-      req.user,
+      req.user.id,
     );
 
     res.json({
@@ -21,11 +24,11 @@ export const getMenuItemsByCategoryId = catchAuthAsync(
   },
 );
 
-export const getMenuItemById = catchAuthAsync(
+export const getDashboardMenuItemById = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const menuItem = await MenuItemsService.getById(
+    const menuItem = await MenuItemsService.getDashboardById(
       req.params.itemId as string,
-      req.user,
+      req.user.id,
     );
 
     res.json({
@@ -36,13 +39,12 @@ export const getMenuItemById = catchAuthAsync(
   },
 );
 
-export const createMenuItem = catchAuthAsync(
+export const createDashboardMenuItem = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const data: CreateMenuItemDto = req.body;
     const menuItem = await MenuItemsService.create(
       req.params.categoryId as string,
       req.user,
-      data,
+      req.body as CreateMenuItemDto,
     );
 
     res.json({
@@ -53,13 +55,12 @@ export const createMenuItem = catchAuthAsync(
   },
 );
 
-export const updateMenuItem = catchAuthAsync(
+export const updateDashboardMenuItem = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const data: UpdateMenuItemDto = req.body;
     const menuItem = await MenuItemsService.update(
       req.user.id,
       req.params.itemId as string,
-      data,
+      req.body as UpdateMenuItemDto,
     );
 
     res.json({

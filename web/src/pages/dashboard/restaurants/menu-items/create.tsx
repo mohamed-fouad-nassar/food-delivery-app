@@ -5,14 +5,14 @@ import DashboardPageHeader from "@/components/dashboard-page-header";
 import MenuItemForm from "@/features/dashboard/menu-items/menu-item-form";
 import { useCurrentUser } from "@/features/auth/useCurrentUser";
 import { QueryState } from "@/components/query-state";
-import { useMenuCategories } from "@/features/restaurants/useMenuCategories";
+import { useDashboardMenuCategories } from "@/features/dashboard/menu-categories/useDashboardMenuCategories";
 import type { MenuCategory } from "@/features/restaurants/types";
 
 export default function DashboardCreateMenuItem() {
   const [searchParams] = useSearchParams();
   const categoryId = searchParams.get("category") || "";
   const { data: userData } = useCurrentUser();
-  const { isLoading, error, data } = useMenuCategories(
+  const { isLoading, error, data } = useDashboardMenuCategories(
     userData?.user.restaurant?.id,
   );
 

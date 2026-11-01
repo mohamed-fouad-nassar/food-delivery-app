@@ -19,13 +19,18 @@ export function useUpdateCategory() {
       categoryId: string;
       data: UpdateMenuCategoryValues;
     }) => updateCategoryApi(categoryId, data),
-    onSuccess: (res) => {
+    onSuccess: (res, variables) => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.restaurants,
       });
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.dashboard.menuCategoryDetails(
-          res.data.menuCategory.id,
+          variables.categoryId,
+        ),
+      });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.dashboard.menuCategories(
+          res.data.menuCategory.restaurantId,
         ),
       });
       toast.add({ type: "success", description: res.message });

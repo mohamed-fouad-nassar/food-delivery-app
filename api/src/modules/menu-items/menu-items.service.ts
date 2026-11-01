@@ -1,47 +1,76 @@
 import { prisma } from "../../db";
 import { HttpError } from "../../common/utils/http";
-import { userRole } from "../../common/types/user-role";
 import type { JwtPayload } from "../../common/utils/token";
 import { httpStatus } from "../../common/types/http-status";
-import type { Restaurant } from "../../generated/prisma/client";
-import type { MenuItemWhereInput } from "../../generated/prisma/models";
-import type { CreateMenuItemDto, UpdateMenuItemDto } from "./menu.types";
+import { menuCategoryStatus } from "../../common/types/menu-status";
+import type { CreateMenuItemDto, UpdateMenuItemDto } from "./menu-items.types";
 
 export class MenuItemsService {
-  static async getAllByCategoryId(menuCategoryId: string, user: JwtPayload) {
+  static async getPublicAllByCategoryId(menuCategoryId: string) {
+    const category = await prisma.menuCategory.findUnique({
+      where: { id: menuCategoryId },
+    });
+    if (!category || category.status !== menuCategoryStatus.ACTIVE)
+      throw new HttpError(404, httpStatus.FAIL, "No Category Found");
+
+    return prisma.menuItem.findMany({
+      where: {
+        menuCategoryId,
+        isActive: true,
+      },
+    });
+  }
+
+  static async getPublicById(id: string) {
+    const item = await prisma.menuItem.findFirst({
+      where: {
+        id,
+        isActive: true,
+        menuCategory: { status: menuCategoryStatus.ACTIVE },
+      },
+      include: {
+        menuCategory: true,
+      },
+    });
+    if (!item)
+      throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
+
+    return item;
+  }
+
+  static async getDashboardAllByCategoryId(
+    menuCategoryId: string,
+    userId: string,
+  ) {
     const category = await prisma.menuCategory.findUnique({
       where: { id: menuCategoryId },
       include: { restaurant: true },
     });
     if (!category)
       throw new HttpError(404, httpStatus.FAIL, "No Category Found");
-    if (category.status !== "ACTIVE" && category.restaurant.userId !== user.id)
-      throw new HttpError(404, httpStatus.FAIL, "No Category Found");
+    if (category.restaurant.userId !== userId)
+      throw new HttpError(
+        403,
+        httpStatus.FAIL,
+        "You don't have permission to perform this action",
+      );
 
-    const items = await prisma.menuItem.findMany({
-      where: {
-        menuCategoryId,
-        ...this.getQueryOptions(user, category.restaurant),
-      },
-    });
-    if (!items)
-      throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
-
-    return items;
+    return prisma.menuItem.findMany({ where: { menuCategoryId } });
   }
 
-  static async getById(id: string, user: JwtPayload) {
+  static async getDashboardById(id: string, userId: string) {
     const item = await prisma.menuItem.findUnique({
       where: { id },
-      include: {
-        menuCategory: { select: { restaurant: { select: { userId: true } } } },
-      },
+      include: { menuCategory: { include: { restaurant: true } } },
     });
-    if (!item) throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
-
-    if (!item.isActive && item.menuCategory.restaurant.userId !== user.id)
-      throw new HttpError(404, httpStatus.FAIL, "No Item Found");
-
+    if (!item)
+      throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
+    if (item.menuCategory.restaurant.userId !== userId)
+      throw new HttpError(
+        403,
+        httpStatus.FAIL,
+        "You don't have permission to perform this action",
+      );
     return item;
   }
 
@@ -154,18 +183,5 @@ export class MenuItemsService {
     });
 
     return newItem;
-  }
-
-  // Helper functions
-  // @TODO: add also owner of this restaurant to view his pending and blocked restaurant
-  static getQueryOptions(
-    user: JwtPayload,
-    restaurant: Restaurant,
-  ): Pick<MenuItemWhereInput, "isActive"> {
-    return user.role === userRole.ADMIN || user.id === restaurant.userId
-      ? {}
-      : {
-          isActive: true,
-        };
   }
 }

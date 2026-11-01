@@ -10,7 +10,7 @@ import {
   createRestaurantRules,
   updateRestaurantRules,
 } from "./restaurants.validations";
-import menuRouter from "../restaurant-menu/menu.route";
+import menuRouter from "../menu-categories/menu-categories.route";
 import { userRole } from "../../common/types/user-role";
 import { protect } from "../../common/middlewares/protect.middleware";
 import { validate } from "../../common/middlewares/validate.middleware";

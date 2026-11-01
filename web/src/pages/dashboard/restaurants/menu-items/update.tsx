@@ -5,13 +5,13 @@ import { useCurrentUser } from "@/features/auth/useCurrentUser";
 import MenuItemForm from "@/features/dashboard/menu-items/menu-item-form";
 import { useMenuItemDetails } from "@/features/dashboard/menu-items/useMenuItemDetails";
 import type { MenuCategory } from "@/features/restaurants/types";
-import { useMenuCategories } from "@/features/restaurants/useMenuCategories";
+import { useDashboardMenuCategories } from "@/features/dashboard/menu-categories/useDashboardMenuCategories";
 import { useParams } from "react-router";
 
 export default function DashboardUpdateMenuItem() {
   const { id } = useParams();
   const { data: userData } = useCurrentUser();
-  const { isLoading, error, data } = useMenuCategories(
+  const { isLoading, error, data } = useDashboardMenuCategories(
     userData?.user.restaurant?.id,
   );
   const {

@@ -47,6 +47,7 @@ export type MenuCategoryStatus = (typeof MENU_CATEGORY_STATUSES)[number];
 
 export type MenuCategory = {
   id: string;
+  restaurantId: string;
   name: string;
   displayOrder: number;
   status: MenuCategoryStatus;

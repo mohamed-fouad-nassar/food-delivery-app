@@ -18,11 +18,25 @@ export const QUERY_KEYS = {
     "items",
   ],
   dashboard: {
+    menuCategories: (restaurantId: string | undefined) => [
+      "dashboard",
+      "restaurants",
+      restaurantId,
+      "menu-categories",
+    ],
+    menuCategoryItems: (categoryId: string) => [
+      "dashboard",
+      "menu-categories",
+      categoryId,
+      "items",
+    ],
     menuCategoryDetails: (categoryId: string | undefined) => [
+      "dashboard",
       "menu-categories",
       categoryId,
     ],
     menuItemDetails: (itemId: string | undefined) => [
+      "dashboard",
       "menu-items",
       itemId,
     ],

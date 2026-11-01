@@ -20,9 +20,12 @@ export function useCreateCategory() {
       restaurantId: string;
       data: CreateMenuCategoryValues;
     }) => createCategoryApi(restaurantId, data),
-    onSuccess: (res) => {
+    onSuccess: (res, variables) => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.restaurants,
+      });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.dashboard.menuCategories(variables.restaurantId),
       });
       toast.add({ type: "success", description: res.message });
       navigate(PATHS.RESTAURANT.MENU_CATEGORIES.INDEX);

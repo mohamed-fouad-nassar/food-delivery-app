@@ -1,19 +1,19 @@
 import type { NextFunction, Response } from "express";
 
+import { MenuCategories } from "./menu-categories.service";
+import { httpStatus } from "../../common/types/http-status";
+import { catchAuthAsync } from "../../common/utils/catch-async";
 import type {
   CreateMenuCategoryDto,
   UpdateMenuCategoryDto,
-} from "./menu.types";
-import { MenuCategories } from "./menu-category.service";
-import { httpStatus } from "../../common/types/http-status";
-import { catchAuthAsync } from "../../common/utils/catch-async";
+} from "./menu-categories.types";
 import type { AuthRequest } from "../../common/middlewares/protect.middleware";
 
-export const getAllMenuCategories = catchAuthAsync(
+export const getDashboardMenuCategories = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const menuCategories = await MenuCategories.getAll(
+    const menuCategories = await MenuCategories.getDashboardAll(
       req.params.restaurantId as string,
-      req.user,
+      req.user.id,
     );
 
     res.json({
@@ -24,11 +24,11 @@ export const getAllMenuCategories = catchAuthAsync(
   },
 );
 
-export const getMenuCategoryById = catchAuthAsync(
+export const getDashboardMenuCategoryById = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const menuCategory = await MenuCategories.getById(
-      req.user,
+    const menuCategory = await MenuCategories.getDashboardById(
       req.params.categoryId as string,
+      req.user.id,
     );
 
     res.json({
@@ -39,13 +39,12 @@ export const getMenuCategoryById = catchAuthAsync(
   },
 );
 
-export const createMenuCategory = catchAuthAsync(
+export const createDashboardMenuCategory = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const data: CreateMenuCategoryDto = req.body;
     const menuCategory = await MenuCategories.create(
       req.params.restaurantId as string,
       req.user.id,
-      data,
+      req.body as CreateMenuCategoryDto,
     );
 
     res.json({
@@ -56,13 +55,12 @@ export const createMenuCategory = catchAuthAsync(
   },
 );
 
-export const updateMenuCategory = catchAuthAsync(
+export const updateDashboardMenuCategory = catchAuthAsync(
   async (req: AuthRequest, res: Response, _: NextFunction) => {
-    const data: UpdateMenuCategoryDto = req.body;
     const menuCategory = await MenuCategories.update(
       req.user.id,
       req.params.categoryId as string,
-      data,
+      req.body as UpdateMenuCategoryDto,
     );
 
     res.json({

@@ -24,6 +24,11 @@ export function useCreateMenuItem() {
           res.data.menuItem.menuCategoryId,
         ),
       });
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.dashboard.menuCategoryItems(
+          res.data.menuItem.menuCategoryId,
+        ),
+      });
       toast.add({ type: "success", description: res.message });
       navigate(
         PATHS.RESTAURANT.MENU_CATEGORIES.DETAILS(

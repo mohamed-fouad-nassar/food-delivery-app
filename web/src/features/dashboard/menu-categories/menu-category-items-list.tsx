@@ -9,14 +9,15 @@ import type { MenuItem } from "@/features/restaurants/types";
 import MenuItemRow from "@/features/dashboard/menu-items/menu-item-row";
 import MenuItemCard from "@/features/dashboard/menu-items/menu-item-card";
 import { Card, CardTitle, CardHeader, CardContent } from "@/components/ui/card";
-import { useMenuCategoryItems } from "@/features/restaurants/useMenuCategoryItems";
+import { useDashboardMenuCategoryItems } from "@/features/dashboard/menu-items/useDashboardMenuCategoryItems";
 
 export default function MenuCategoryItemsList({
   categoryId,
 }: {
   categoryId: string;
 }) {
-  const { isLoading, error, data } = useMenuCategoryItems(categoryId);
+  const { isLoading, error, data } =
+    useDashboardMenuCategoryItems(categoryId);
 
   return (
     <Card>
