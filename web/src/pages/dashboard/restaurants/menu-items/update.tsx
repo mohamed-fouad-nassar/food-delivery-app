@@ -1,12 +1,13 @@
+import { useParams } from "react-router";
+
 import BackBtn from "@/components/back-btn";
-import DashboardPageHeader from "@/components/dashboard-page-header";
 import { QueryState } from "@/components/query-state";
 import { useCurrentUser } from "@/features/auth/useCurrentUser";
+import type { MenuCategory } from "@/features/restaurants/types";
+import DashboardPageHeader from "@/components/dashboard-page-header";
 import MenuItemForm from "@/features/dashboard/menu-items/menu-item-form";
 import { useMenuItemDetails } from "@/features/dashboard/menu-items/useMenuItemDetails";
-import type { MenuCategory } from "@/features/restaurants/types";
 import { useDashboardMenuCategories } from "@/features/dashboard/menu-categories/useDashboardMenuCategories";
-import { useParams } from "react-router";
 
 export default function DashboardUpdateMenuItem() {
   const { id } = useParams();
@@ -15,9 +16,9 @@ export default function DashboardUpdateMenuItem() {
     userData?.user.restaurant?.id,
   );
   const {
-    isLoading: isLoadingMenuItem,
-    error: menuItemErr,
     data: menuItem,
+    error: menuItemErr,
+    isLoading: isLoadingMenuItem,
   } = useMenuItemDetails(id);
 
   return (
@@ -42,8 +43,9 @@ export default function DashboardUpdateMenuItem() {
         }
       >
         <MenuItemForm
-          categoryId={menuItem?.menuCategoryId ?? ""}
           categories={data as MenuCategory[]}
+          menuItem={menuItem}
+          categoryId={menuItem?.menuCategoryId ?? ""}
         />
       </QueryState>
     </div>

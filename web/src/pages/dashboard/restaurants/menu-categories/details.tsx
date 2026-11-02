@@ -28,6 +28,7 @@ export default function DashboardMenuCategoryDetails() {
           description="view menu category details with its included items"
         >
           <Button
+            nativeButton={false}
             render={
               <Link
                 to={PATHS.RESTAURANT.MENU_CATEGORIES.UPDATE(data?.id as string)}

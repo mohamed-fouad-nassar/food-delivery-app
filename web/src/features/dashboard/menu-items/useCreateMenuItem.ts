@@ -13,11 +13,8 @@ export function useCreateMenuItem() {
   const queryClient = useQueryClient();
 
   const { mutate: createItem, isPending: isCreating } = useMutation({
-    mutationFn: ({
-      data,
-    }: {
-      data: CreateMenuItemValues;
-    }) => createItemApi(data),
+    mutationFn: ({ data }: { data: CreateMenuItemValues }) =>
+      createItemApi(data),
     onSuccess: (res) => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.restaurantMenuCategoryItems(

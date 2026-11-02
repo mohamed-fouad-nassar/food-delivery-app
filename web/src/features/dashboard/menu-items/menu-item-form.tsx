@@ -8,55 +8,70 @@ import {
   FieldLabel,
   FieldError,
 } from "@/components/ui/field";
+import {
+  Select,
+  SelectItem,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+} from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import SubmitBtn from "@/components/submit-btn";
 import { handleValidationErrors } from "@/lib/api";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   createMenuItemSchema,
   createMenuItemValues,
+  updateMenuItemValues,
 } from "@/features/dashboard/menu-items/validations";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { MenuCategory, MenuItem } from "@/features/restaurants/types";
 import type { CreateMenuItemValues } from "@/features/dashboard/menu-items/types";
 import { useCreateMenuItem } from "@/features/dashboard/menu-items/useCreateMenuItem";
-import type { MenuCategory } from "@/features/restaurants/types";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { useUpdateMenuItem } from "@/features/dashboard/menu-items/useUpdateMenuItem";
 
 export default function MenuItemForm({
+  menuItem,
   className,
   categoryId,
   categories,
 }: {
   categoryId: string;
   className?: string;
+  menuItem?: MenuItem;
   categories: MenuCategory[];
 }) {
   const [searchParams, setSearchParams] = useSearchParams();
-
-  const form = useForm({
+  const isUpdate = menuItem !== undefined;
+  const form = useForm<CreateMenuItemValues>({
     resolver: zodResolver(createMenuItemSchema),
-    defaultValues: createMenuItemValues(categoryId),
+    defaultValues: isUpdate
+      ? updateMenuItemValues(menuItem)
+      : createMenuItemValues(categoryId),
   });
 
   const { isCreating, createItem } = useCreateMenuItem();
+  const { isUpdating, updateItem } = useUpdateMenuItem();
 
   function onsubmit(data: CreateMenuItemValues) {
     form.clearErrors();
+    const onError = (err: unknown) =>
+      handleValidationErrors<CreateMenuItemValues>(form, err);
 
-    createItem(
-      { data },
-      {
-        onError: (err: unknown) =>
-          handleValidationErrors<CreateMenuItemValues>(form, err),
-      },
-    );
+    if (menuItem) {
+      updateItem(
+        {
+          id: menuItem.id,
+          data,
+          previousCategoryId: menuItem.menuCategoryId,
+        },
+        { onError },
+      );
+      return;
+    }
+
+    createItem({ data }, { onError });
   }
 
   return (
@@ -226,8 +241,6 @@ export default function MenuItemForm({
         </FieldGroup>
       </div>
 
-      {/* // @TODO: add also an input optional for the item img later */}
-
       <FieldGroup>
         <Controller
           name="isActive"
@@ -252,9 +265,9 @@ export default function MenuItemForm({
       </FieldGroup>
 
       <SubmitBtn
-        isPending={isCreating}
-        title="Create new Item"
-        pendingTitle="Creating item"
+        isPending={isUpdate ? isUpdating : isCreating}
+        title={isUpdate ? "Update Item" : "Create new Item"}
+        pendingTitle={isUpdate ? "Updating item... " : "Creating item..."}
       />
     </form>
   );

@@ -1,12 +1,12 @@
 import { useSearchParams } from "react-router";
 
 import BackBtn from "@/components/back-btn";
+import { QueryState } from "@/components/query-state";
+import { useCurrentUser } from "@/features/auth/useCurrentUser";
+import type { MenuCategory } from "@/features/restaurants/types";
 import DashboardPageHeader from "@/components/dashboard-page-header";
 import MenuItemForm from "@/features/dashboard/menu-items/menu-item-form";
-import { useCurrentUser } from "@/features/auth/useCurrentUser";
-import { QueryState } from "@/components/query-state";
 import { useDashboardMenuCategories } from "@/features/dashboard/menu-categories/useDashboardMenuCategories";
-import type { MenuCategory } from "@/features/restaurants/types";
 
 export default function DashboardCreateMenuItem() {
   const [searchParams] = useSearchParams();

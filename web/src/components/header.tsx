@@ -7,6 +7,7 @@ import { DesktopNav, MobileNav } from "@/components/nav";
 import { PATHS } from "@/paths";
 import { cn } from "@/lib/utils";
 import { useScroll } from "@/hooks/use-scroll";
+import ModeToggle from "@/components/mode-toggle";
 
 export function Header() {
   const scrolled = useScroll(10);
@@ -37,6 +38,7 @@ export function Header() {
         </Link>
         <DesktopNav />
         <div className="flex gap-2">
+          <ModeToggle />
           <UserMenu />
           <MobileNav />
         </div>

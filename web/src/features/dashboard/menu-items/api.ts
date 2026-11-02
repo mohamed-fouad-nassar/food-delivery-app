@@ -1,6 +1,7 @@
 import { api } from "@/lib/api";
 import type {
   CreateMenuItemValues,
+  UpdateMenuItemValues,
   MenuItemSuccessResponse,
 } from "@/features/dashboard/menu-items/types";
 import type { MenuItemsSuccessResponse } from "@/features/restaurants/types";
@@ -25,6 +26,18 @@ export async function createItemApi(
   const res = await api.post<MenuItemSuccessResponse>(
     `/dashboard/menu-categories/${data.categoryId}/items`,
     data,
+  );
+  return res.data;
+}
+
+export async function updateItemApi(
+  id: string,
+  data: UpdateMenuItemValues,
+): Promise<MenuItemSuccessResponse> {
+  const { categoryId, ...itemData } = data;
+  const res = await api.patch<MenuItemSuccessResponse>(
+    `/dashboard/menu-items/${id}`,
+    { ...itemData, menuCategoryId: categoryId },
   );
   return res.data;
 }

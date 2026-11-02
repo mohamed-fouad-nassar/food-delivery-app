@@ -1,5 +1,7 @@
 import z from "zod";
 
+import type { MenuItem } from "@/features/restaurants/types";
+
 export const createMenuItemSchema = z.object({
   name: z
     .string("Name is required")
@@ -29,4 +31,16 @@ export const createMenuItemValues = (categoryId: string) => ({
   prepTimeMinutes: 1,
   isActive: true,
   imgUrl: "https://placehold.co/600x400?text=Menu+Item+Img",
+});
+
+export const updateMenuItemSchema = createMenuItemSchema;
+
+export const updateMenuItemValues = (data: MenuItem) => ({
+  name: data.name,
+  description: data.description,
+  isActive: data.isActive,
+  unitPrice: data.unitPrice,
+  prepTimeMinutes: data.prepTimeMinutes,
+  imgUrl: data.imgUrl ?? undefined,
+  categoryId: data.menuCategoryId,
 });
