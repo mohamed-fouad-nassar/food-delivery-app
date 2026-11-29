@@ -5,15 +5,17 @@ import {
   getMenuItemsByCategoryId,
 } from "./menu-items.controller";
 import {
-  createDashboardMenuItem,
-  getDashboardMenuItemById,
-  getDashboardMenuItemsByCategoryId,
-  updateDashboardMenuItem,
-} from "./menu-items.dashboard.controller";
-import {
   createMenuItemRules,
   updateMenuItemRules,
 } from "./menu-items.validations";
+import {
+  createDashboardMenuItem,
+  updateDashboardMenuItem,
+  getDashboardMenuItemById,
+  getDashboardMenuItemStatsById,
+  getDashboardMenuItemsByCategoryId,
+  getDashboardRestaurantAllMenuItems,
+} from "./menu-items.dashboard.controller";
 import { userRole } from "../../common/types/user-role";
 import { protect } from "../../common/middlewares/protect.middleware";
 import { validate } from "../../common/middlewares/validate.middleware";
@@ -25,10 +27,7 @@ export const dashboardMenuItemsRouter = Router();
 
 publicMenuCategoryItemsRouter.use(protect);
 publicMenuItemsRouter.use(protect);
-dashboardMenuItemsRouter.use(
-  protect,
-  authorize(userRole.RESTAURANT_OWNER),
-);
+dashboardMenuItemsRouter.use(protect, authorize(userRole.RESTAURANT_OWNER));
 
 publicMenuCategoryItemsRouter.get(
   "/:categoryId/items",
@@ -44,3 +43,9 @@ dashboardMenuItemsRouter
   .route("/menu-items/:itemId")
   .get(getDashboardMenuItemById)
   .patch(validate(updateMenuItemRules), updateDashboardMenuItem);
+
+dashboardMenuItemsRouter.get(
+  "/menu-items/:itemId/stats",
+  getDashboardMenuItemStatsById,
+);
+dashboardMenuItemsRouter.get("/menu-items", getDashboardRestaurantAllMenuItems);

@@ -2,6 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
+import { isAxiosError } from "axios";
 
 export const QUERY_KEYS = {
   user: ["user"],
@@ -40,13 +41,28 @@ export const QUERY_KEYS = {
       "menu-items",
       itemId,
     ],
+    menuItemStats: (itemId: string | undefined) => [
+      "dashboard",
+      "menu-items",
+      itemId,
+      "stats",
+    ],
   },
 } as const;
+
+function shouldRetry(failureCount: number, error: unknown) {
+  const status = isAxiosError(error) ? error.response?.status : undefined;
+  if (status && status >= 400 && status < 500) return false;
+  return failureCount < 3;
+}
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      gcTime: 1000 * 60 * 60 * 24, // 24 hours
+      gcTime: 1000 * 60 * 60 * 24, // keep 24 hours
+      staleTime: 1000 * 60, // data is fresh for 60s
+      refetchOnWindowFocus: false,
+      retry: shouldRetry,
     },
   },
 });

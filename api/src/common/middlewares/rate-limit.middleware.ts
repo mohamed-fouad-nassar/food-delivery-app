@@ -26,7 +26,10 @@ function generateRateLimitOption(
   };
 }
 
-export const globalLimiter = rateLimit(generateRateLimitOption(30));
-export const loginLimiter = rateLimit(generateRateLimitOption(10, true));
+export const globalLimiter = rateLimit({
+  ...generateRateLimitOption(300),
+  skip: (req) => req.method === "GET" || req.method === "HEAD",
+});
 export const emailLimiter = rateLimit(generateRateLimitOption(3));
+export const loginLimiter = rateLimit(generateRateLimitOption(10, true));
 export const tokenRedemptionLimiter = rateLimit(generateRateLimitOption(10));

@@ -5,10 +5,14 @@ import type {
   createMenuItemSchema,
   updateMenuItemSchema,
 } from "@/features/dashboard/menu-items/validations";
-import type { MenuItem } from "@/features/restaurants/types";
+import type { MenuItem, MenuItemStats } from "@/features/restaurants/types";
 
 export type MenuItemSuccessResponse = ApiResponse<{
   menuItem: MenuItem;
+}>;
+
+export type MenuItemStatsSuccessResponse = ApiResponse<{
+  stats: MenuItemStats;
 }>;
 
 export type CreateMenuItemValues = z.infer<typeof createMenuItemSchema>;

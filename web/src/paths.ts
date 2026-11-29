@@ -35,7 +35,7 @@ export const PATHS = {
     MENU_ITEMS: {
       INDEX: "/restaurant/menu-item",
       CREATE: "/restaurant/menu-item/create",
-      // DETAILS: (id: string) => `/restaurant/menu-item/${id}`,
+      DETAILS: (id: string) => `/restaurant/menu-item/${id}`,
       UPDATE: (id: string) => `/restaurant/menu-item/${id}/edit`,
     },
     ORDERS: {

@@ -24,7 +24,7 @@ export default function MenuItemActions({ item }: { item: MenuItem }) {
       />
       <DropdownMenuContent align="end" className="w-full">
         <DropdownMenuItem
-        // render={<Link to={PATHS.RESTAURANT.MENU_ITEMS.DETAILS(item.id)} />}
+          render={<Link to={PATHS.RESTAURANT.MENU_ITEMS.DETAILS(item.id)} />}
         >
           <Eye />
           View Details

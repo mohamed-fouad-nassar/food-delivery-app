@@ -3,6 +3,7 @@ import type {
   CreateMenuItemValues,
   UpdateMenuItemValues,
   MenuItemSuccessResponse,
+  MenuItemStatsSuccessResponse,
 } from "@/features/dashboard/menu-items/types";
 import type { MenuItemsSuccessResponse } from "@/features/restaurants/types";
 
@@ -11,6 +12,13 @@ export async function getMenuItem(itemId: string) {
     `/dashboard/menu-items/${itemId}`,
   );
   return res.data.data.menuItem;
+}
+
+export async function getMenuItemStats(itemId: string) {
+  const res = await api.get<MenuItemStatsSuccessResponse>(
+    `/dashboard/menu-items/${itemId}/stats`,
+  );
+  return res.data.data.stats;
 }
 
 export async function getDashboardMenuItemsByCategoryId(categoryId: string) {

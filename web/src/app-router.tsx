@@ -50,6 +50,9 @@ const DashboardCreateMenuItem = lazy(
 const DashboardUpdateMenuItem = lazy(
   () => import("@/pages/dashboard/restaurants/menu-items/update"),
 );
+const DashboardMenuItemDetails = lazy(
+  () => import("@/pages/dashboard/restaurants/menu-items/details"),
+);
 
 import LoginSkeleton from "@/skeletons/pages/login.skeleton";
 import RegisterSkeleton from "@/skeletons/pages/register.skeleton";
@@ -195,6 +198,14 @@ export default function AppRouter() {
               element={
                 <Suspense fallback={<>Dashboard Menu Items Skeleton</>}>
                   <DashboardMenuItems />
+                </Suspense>
+              }
+            />
+            <Route
+              path={PATHS.RESTAURANT.MENU_ITEMS.DETAILS(":id")}
+              element={
+                <Suspense fallback={<>Dashboard Menu Item Details Skeleton</>}>
+                  <DashboardMenuItemDetails />
                 </Suspense>
               }
             />

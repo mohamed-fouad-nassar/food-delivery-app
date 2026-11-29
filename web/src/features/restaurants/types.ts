@@ -70,6 +70,12 @@ export type MenuItem = {
   menuCategoryId: string;
 };
 
+export type MenuItemStats = {
+  ordersCount: Number;
+  totalRevenue: String;
+  soldUnitsCount: Number;
+};
+
 export type MenuItemsSuccessResponse = ApiResponse<{
   menuItems: MenuItem[];
 }>;

@@ -16,8 +16,7 @@ export const validate = (rules: ValidationChain[]): RequestHandler => {
     const errors = validationResult(req).formatWith(
       ({ msg }: ValidationError) => msg,
     );
-    console.log("MAY BE Validation Errors: ", errors);
-    
+
     if (!errors.isEmpty()) {
       console.log("Validation Errors: ", errors.mapped());
 

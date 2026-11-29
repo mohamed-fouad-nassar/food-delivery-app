@@ -3,6 +3,7 @@ import { HttpError } from "../../common/utils/http";
 import type { JwtPayload } from "../../common/utils/token";
 import { httpStatus } from "../../common/types/http-status";
 import { menuCategoryStatus } from "../../common/types/menu-status";
+import { OrderStatus, PaymentStatus } from "../../generated/prisma/enums";
 import type { CreateMenuItemDto, UpdateMenuItemDto } from "./menu-items.types";
 
 export class MenuItemsService {
@@ -32,8 +33,7 @@ export class MenuItemsService {
         menuCategory: true,
       },
     });
-    if (!item)
-      throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
+    if (!item) throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
 
     return item;
   }
@@ -58,13 +58,24 @@ export class MenuItemsService {
     return prisma.menuItem.findMany({ where: { menuCategoryId } });
   }
 
+  static async getDashboardRestaurantAll(userId: string) {
+    const restaurant = await prisma.restaurant.findUnique({
+      where: { userId },
+    });
+    if (!restaurant)
+      throw new HttpError(404, httpStatus.FAIL, "No Restaurant Found");
+
+    return prisma.menuItem.findMany({
+      where: { menuCategory: { restaurantId: restaurant.id } },
+    });
+  }
+
   static async getDashboardById(id: string, userId: string) {
     const item = await prisma.menuItem.findUnique({
       where: { id },
       include: { menuCategory: { include: { restaurant: true } } },
     });
-    if (!item)
-      throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
+    if (!item) throw new HttpError(404, httpStatus.FAIL, "No Menu Items Found");
     if (item.menuCategory.restaurant.userId !== userId)
       throw new HttpError(
         403,
@@ -72,6 +83,49 @@ export class MenuItemsService {
         "You don't have permission to perform this action",
       );
     return item;
+  }
+
+  static async getDashboardItemStatsById(id: string, userId: string) {
+    const item = await prisma.menuItem.findUnique({
+      where: { id },
+      include: { menuCategory: { include: { restaurant: true } } },
+    });
+    if (!item) throw new HttpError(404, httpStatus.FAIL, "No Menu Item Found");
+    if (item.menuCategory.restaurant.userId !== userId)
+      throw new HttpError(
+        403,
+        httpStatus.FAIL,
+        "You don't have permission to perform this action",
+      );
+
+    const completedSaleStatuses = {
+      status: OrderStatus.DELIVERED,
+      paymentStatus: {
+        notIn: [PaymentStatus.REFUNDED, PaymentStatus.REJECTED],
+      },
+    };
+
+    const [ordersCount, itemTotals] = await Promise.all([
+      prisma.order.count({
+        where: {
+          ...completedSaleStatuses,
+          orderItems: { some: { menuItemId: item.id } },
+        },
+      }),
+      prisma.orderItem.aggregate({
+        _sum: { qty: true, totalPrice: true },
+        where: {
+          menuItemId: item.id,
+          order: completedSaleStatuses,
+        },
+      }),
+    ]);
+
+    return {
+      ordersCount,
+      soldUnitsCount: itemTotals._sum.qty ?? 0,
+      totalRevenue: itemTotals._sum.totalPrice?.toFixed(2) ?? "0.00",
+    };
   }
 
   static async create(

@@ -1,10 +1,10 @@
 import { useParams } from "react-router";
 
 import { QueryState } from "@/components/query-state";
-import DashboardPageHeader from "@/components/dashboard-page-header";
-import { useMenuCategoryDetails } from "@/features/dashboard/menu-categories/useMenuCategoryDetails";
 import type { MenuCategory } from "@/features/restaurants/types";
+import DashboardPageHeader from "@/components/dashboard-page-header";
 import UpdateMenuCategoryForm from "@/features/dashboard/menu-categories/menu-category-update-form";
+import { useMenuCategoryDetails } from "@/features/dashboard/menu-categories/useMenuCategoryDetails";
 
 export default function DashboardUpdateMenuCategory() {
   const { id } = useParams();
