@@ -16,7 +16,7 @@ export default function SubmitBtn({
     <Button
       type="submit"
       disabled={isPending}
-      className="flex gap-1.5 items-center justify-center"
+      className="flex gap-1.5 items-center justify-center ms-auto"
     >
       {isPending ? (
         <>

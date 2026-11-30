@@ -1,15 +1,16 @@
 import z from "zod";
 
-import type {
-  LoginFormValues,
-  ResetPasswordFormValues,
-  ForgetPasswordFormValues,
+import {
+  USER_ROLES,
+  type LoginFormValues,
+  type ResetPasswordFormValues,
+  type ForgetPasswordFormValues,
 } from "@/features/auth/types";
 
 export const userRoles = [
-  { label: "Customer", value: "CUSTOMER" },
-  { label: "Restaurant Owner", value: "RESTAURANT_OWNER" },
-  { label: "Delivery", value: "DELIVERY" },
+  { label: "Customer", value: USER_ROLES.CUSTOMER },
+  { label: "Restaurant Owner", value: USER_ROLES.RESTAURANT_OWNER },
+  { label: "Delivery", value: USER_ROLES.DELIVERY },
 ] as const;
 const userRolesValues = userRoles.map((u) => u.value);
 const userEnum = z.enum(userRolesValues);

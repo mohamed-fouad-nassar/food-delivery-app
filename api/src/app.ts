@@ -6,10 +6,20 @@ import cookieParser from "cookie-parser";
 
 import appConfig from "./common/config/app.configs";
 import { notFound } from "./common/middlewares/not-found.middleware";
+import { globalLimiter } from "./common/middlewares/rate-limit.middleware";
 import { errorHandler } from "./common/middlewares/error-handler.middleware";
 
 import authRoute from "./modules/auth/auth.route";
-import { globalLimiter } from "./common/middlewares/rate-limit.middleware";
+import restaurantsRoute from "./modules/restaurants/restaurants.route";
+import {
+  dashboardMenuCategoriesRouter,
+  publicMenuCategoriesRouter,
+} from "./modules/menu-categories/menu-categories.route";
+import {
+  dashboardMenuItemsRouter,
+  publicMenuCategoryItemsRouter,
+  publicMenuItemsRouter,
+} from "./modules/menu-items/menu-items.route";
 
 const app = express();
 app.use(express.json());
@@ -34,6 +44,12 @@ app.get("/api/health", (_, res) => {
 });
 
 app.use("/api/auth", authRoute);
+app.use("/api/restaurants", restaurantsRoute);
+app.use("/api/menu-categories", publicMenuCategoriesRouter);
+app.use("/api/menu-categories", publicMenuCategoryItemsRouter);
+app.use("/api/menu-items", publicMenuItemsRouter);
+app.use("/api/dashboard", dashboardMenuCategoriesRouter);
+app.use("/api/dashboard", dashboardMenuItemsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -32,6 +32,7 @@ export default function ActivateUser() {
         <h2 className="font-medium text-2xl text-destructive">{errorText}</h2>
         <Button
           variant="link"
+          nativeButton={false}
           render={<Link to="/auth/login">Try to login again later</Link>}
         />
       </div>

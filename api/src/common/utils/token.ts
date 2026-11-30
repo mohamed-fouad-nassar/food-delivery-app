@@ -22,7 +22,7 @@ interface JwtRefreshPayload {
   id: string;
   type: TokenTypes;
 }
-interface JwtPayload extends JwtRefreshPayload {
+export interface JwtPayload extends JwtRefreshPayload {
   role: UserRole;
 }
 interface JwtVerificationPayload extends JwtRefreshPayload {

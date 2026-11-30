@@ -29,7 +29,7 @@ const router = Router();
 router.post("/register", validate(registerRules), register);
 router.post("/login", loginLimiter, validate(loginRules), login);
 router.post("/logout", protect, logout);
-router.post("/refresh", protect, tokenRedemptionLimiter, refreshToken);
+router.post("/refresh", tokenRedemptionLimiter, refreshToken);
 router.post(
   "/forget-password",
   emailLimiter,
