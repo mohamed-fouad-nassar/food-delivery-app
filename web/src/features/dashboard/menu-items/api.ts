@@ -14,6 +14,11 @@ export async function getMenuItem(itemId: string) {
   return res.data.data.menuItem;
 }
 
+export async function getDashboardAllMenuItems() {
+  const res = await api.get<MenuItemsSuccessResponse>(`/dashboard/menu-items`);
+  return res.data.data.menuItems;
+}
+
 export async function getMenuItemStats(itemId: string) {
   const res = await api.get<MenuItemStatsSuccessResponse>(
     `/dashboard/menu-items/${itemId}/stats`,

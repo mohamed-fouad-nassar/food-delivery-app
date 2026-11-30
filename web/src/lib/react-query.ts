@@ -31,6 +31,7 @@ export const QUERY_KEYS = {
       categoryId,
       "items",
     ],
+    allMenuItems: ["dashboard", "menu-items"],
     menuCategoryDetails: (categoryId: string | undefined) => [
       "dashboard",
       "menu-categories",
