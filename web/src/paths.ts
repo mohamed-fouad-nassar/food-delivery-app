@@ -21,6 +21,10 @@ export const PATHS = {
 
   DELIVERY: {
     HOME: "/delivery",
+    ORDERS: {
+      INDEX: "/delivery/orders",
+      DETAILS: (id: string) => `/delivery/orders/${id}`,
+    },
   },
 
   RESTAURANT: {
