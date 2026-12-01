@@ -1,8 +1,44 @@
+import {
+  FileText,
+  Utensils,
+  SquareMenu,
+  ChartLineIcon,
+  LayoutDashboardIcon,
+} from "lucide-react";
 import { Outlet } from "react-router";
 
+import { PATHS } from "@/paths";
 import { SiteHeader } from "@/components/site-header";
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+
+const navLinks = [
+  {
+    title: "Home",
+    href: PATHS.RESTAURANT.HOME,
+    icon: LayoutDashboardIcon,
+  },
+  {
+    title: "Menu Categories",
+    href: PATHS.RESTAURANT.MENU_CATEGORIES.INDEX,
+    icon: SquareMenu,
+  },
+  {
+    title: "Menu Items",
+    href: PATHS.RESTAURANT.MENU_ITEMS.INDEX,
+    icon: Utensils,
+  },
+  {
+    title: "Orders",
+    href: PATHS.RESTAURANT.ORDERS.INDEX,
+    icon: FileText,
+  },
+  {
+    title: "Analytics",
+    href: "#",
+    icon: ChartLineIcon,
+  },
+];
 
 export default function RestaurantDashboardLayout() {
   return (
@@ -14,7 +50,7 @@ export default function RestaurantDashboardLayout() {
         } as React.CSSProperties
       }
     >
-      <DashboardSidebar />
+      <DashboardSidebar links={navLinks} />
       <SidebarInset>
         <SiteHeader />
         <div className="flex flex-1 flex-col">

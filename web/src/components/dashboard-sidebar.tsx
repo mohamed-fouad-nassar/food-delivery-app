@@ -10,10 +10,10 @@ import {
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
 import Logo from "@/components/logo";
-import { SidebarNav } from "@/components/sidebar-nav";
 import { SidebarUserMenu } from "@/components/sidebar-user-menu";
+import { SidebarNav, type TLink } from "@/components/sidebar-nav";
 
-export function DashboardSidebar() {
+export function DashboardSidebar({ links }: { links: TLink[] }) {
   return (
     <Sidebar collapsible="offcanvas">
       <SidebarHeader>
@@ -31,7 +31,7 @@ export function DashboardSidebar() {
         </SidebarMenu>
       </SidebarHeader>
 
-      <SidebarNav />
+      <SidebarNav links={links} />
 
       <SidebarFooter>
         <SidebarUserMenu />
